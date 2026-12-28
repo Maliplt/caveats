@@ -1,0 +1,41 @@
+{
+  "name": "caveats",
+  "version": "0.1.0",
+  "description": "Your coding agent told you what it didn't test. This finds it: caveats from your Claude Code sessions, matched to the files in your diff.",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "ai",
+    "agents",
+    "coding-agent",
+    "code-review",
+    "cli",
+    "git",
+    "pull-request",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "caveats": "bin/caveats.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test test/detect.test.js test/sessions.test.js test/paths.test.js test/cli.test.js",
+    "demo": "node test/demo.js",
+    "prepublishOnly": "node test/preflight.js && npm test"
+  },
+  "author": "Maliplt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Maliplt/caveats.git"
+  },
+  "homepage": "https://github.com/Maliplt/caveats#readme",
+  "bugs": "https://github.com/Maliplt/caveats/issues"
+}
