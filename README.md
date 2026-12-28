@@ -8,8 +8,6 @@
 npx caveats --diff
 ```
 
-> Not on npm yet. Until then, run it from GitHub: `npx github:Maliplt/caveats --diff`.
-
 ![caveats --diff listing four things the agent said it did not do, each with the changed files it concerns](https://raw.githubusercontent.com/Maliplt/caveats/main/docs/demo.svg)
 
 ## Why
