@@ -76,6 +76,16 @@ test('worktrees belong to their main checkout, also after they are deleted', () 
   assert.deepEqual(got.flatMap((c) => c.files.map((f) => f.rel)).sort(), ['a.js', 'src/b.js']);
 });
 
+test('a repository reached through a link is the same repository', () => {
+  const dir = tmp(); const r = repo({ 'a.js': '1' });
+  const link = path.join(tmp(), 'link');
+  fs.symlinkSync(r, link, 'junction');
+  writeSession(dir, link, [{ ask: 'x', edits: [path.join(link, 'a.js')], say: 'Zoom is not tested.' }]);
+  const [c] = read(dir);
+  assert.ok(inRepo(c, r));
+  assert.deepEqual(c.files, [{ root: r, rel: 'a.js' }]);
+});
+
 test('one session that edits two repositories is found from both', () => {
   const dir = tmp(); const a = repo({ 'a.js': '1' }); const b = repo({ 'b.js': '1' });
   writeSession(dir, a, [{ ask: 'x', edits: [path.join(a, 'a.js'), path.join(b, 'b.js')], say: 'The handshake is not tested.' }]);

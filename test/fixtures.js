@@ -5,7 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
-export const tmp = (name = 'caveats-') => fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), name)));
+export const tmp = (name = 'caveats-') => fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), name)));
 const uuid = () => crypto.randomUUID();
 
 /**
